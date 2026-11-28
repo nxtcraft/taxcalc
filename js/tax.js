@@ -83,6 +83,10 @@ function taxOnTaxable(taxableIncome, regime, year) {
     // FY 2024-25: 87A rebate ₹25,000 for taxable income ≤ ₹7L
     rebate = Math.min(tax, 25000);
     tax -= rebate;
+  } else if (tax > taxableIncome - 700000) {
+    // FY 2024-25 marginal relief: tax must not exceed the income above ₹7L
+    marginalRelief = tax - (taxableIncome - 700000);
+    tax -= marginalRelief;
   }
 
   const reg = regime === 'old' ? 'old' : 'new';
